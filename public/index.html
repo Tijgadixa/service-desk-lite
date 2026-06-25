@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="pt-PT">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ServiceDesk Lite</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="app-header">
+      <div class="brand">
+        <span class="brand-mark">S</span>
+        <div>
+          <strong>ServiceDesk Lite</strong>
+          <span>Gestão de tickets</span>
+        </div>
+      </div>
+      <button class="primary-button" id="newTicketButton">Novo ticket</button>
+    </header>
+
+    <main class="layout">
+      <section class="hero">
+        <div>
+          <p class="eyebrow">API + Frontend</p>
+          <h1>Tickets de suporte com dados reais da API</h1>
+          <p>
+            Mini aplicação para criar, filtrar, atualizar e resolver pedidos de suporte.
+          </p>
+        </div>
+        <div class="hero-actions">
+          <button class="secondary-button" id="refreshButton">Atualizar</button>
+          <button class="secondary-button" id="seedButton">Repor demo</button>
+        </div>
+      </section>
+
+      <section class="metrics" id="metrics"></section>
+
+      <section class="workspace">
+        <aside class="filters">
+          <label>
+            Pesquisa
+            <input id="searchInput" type="search" placeholder="Título, requerente ou categoria" />
+          </label>
+
+          <label>
+            Estado
+            <select id="statusFilter">
+              <option value="Todos">Todos</option>
+              <option>Aberto</option>
+              <option>Em progresso</option>
+              <option>Pendente</option>
+              <option>Resolvido</option>
+            </select>
+          </label>
+
+          <label>
+            Prioridade
+            <select id="priorityFilter">
+              <option value="Todas">Todas</option>
+              <option>Baixa</option>
+              <option>Média</option>
+              <option>Alta</option>
+              <option>Crítica</option>
+            </select>
+          </label>
+
+          <label>
+            Equipa
+            <select id="teamFilter">
+              <option value="Todas">Todas</option>
+              <option>Suporte</option>
+              <option>Operações</option>
+              <option>Desenvolvimento</option>
+              <option>Produto</option>
+            </select>
+          </label>
+        </aside>
+
+        <section class="ticket-area">
+          <div class="section-header">
+            <div>
+              <p class="eyebrow">Lista</p>
+              <h2>Tickets</h2>
+            </div>
+            <span id="resultCount"></span>
+          </div>
+
+          <div class="ticket-list" id="ticketList"></div>
+        </section>
+      </section>
+    </main>
+
+    <dialog id="ticketDialog">
+      <form method="dialog" id="ticketForm">
+        <div class="modal-header">
+          <div>
+            <p class="eyebrow">Ticket</p>
+            <h2 id="dialogTitle">Novo ticket</h2>
+          </div>
+          <button class="icon-button" value="cancel" aria-label="Fechar">×</button>
+        </div>
+
+        <input type="hidden" id="ticketId" />
+
+        <label>
+          Título
+          <input id="titleInput" required minlength="4" />
+        </label>
+
+        <div class="form-grid">
+          <label>
+            Requerente
+            <input id="requesterInput" required />
+          </label>
+
+          <label>
+            Equipa
+            <select id="teamInput">
+              <option>Suporte</option>
+              <option>Operações</option>
+              <option>Desenvolvimento</option>
+              <option>Produto</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="form-grid">
+          <label>
+            Estado
+            <select id="statusInput">
+              <option>Aberto</option>
+              <option>Em progresso</option>
+              <option>Pendente</option>
+              <option>Resolvido</option>
+            </select>
+          </label>
+
+          <label>
+            Prioridade
+            <select id="priorityInput">
+              <option>Baixa</option>
+              <option>Média</option>
+              <option>Alta</option>
+              <option>Crítica</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="form-grid">
+          <label>
+            Categoria
+            <input id="categoryInput" required />
+          </label>
+
+          <label>
+            Data limite
+            <input id="dueDateInput" type="date" required />
+          </label>
+        </div>
+
+        <label>
+          Descrição
+          <textarea id="descriptionInput" rows="4"></textarea>
+        </label>
+
+        <p class="form-error" id="formError"></p>
+
+        <div class="modal-actions">
+          <button class="secondary-button" value="cancel">Cancelar</button>
+          <button class="primary-button" id="saveTicketButton" value="default">Guardar</button>
+        </div>
+      </form>
+    </dialog>
+
+    <script src="app.js" type="module"></script>
+  </body>
+</html>

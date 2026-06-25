@@ -1,0 +1,41 @@
+[
+  {
+    "id": "TCK-1001",
+    "title": "Erro ao iniciar sessão",
+    "requester": "Marta Silva",
+    "team": "Suporte",
+    "status": "Aberto",
+    "priority": "Alta",
+    "category": "Acesso",
+    "dueDate": "2026-06-28",
+    "description": "A utilizadora recebe uma mensagem de erro ao tentar entrar na plataforma.",
+    "createdAt": "2026-06-21T09:30:00.000Z",
+    "updatedAt": "2026-06-23T11:20:00.000Z"
+  },
+  {
+    "id": "TCK-1002",
+    "title": "Pedido de alteração de dados",
+    "requester": "João Martins",
+    "team": "Operações",
+    "status": "Em progresso",
+    "priority": "Média",
+    "category": "Dados",
+    "dueDate": "2026-07-02",
+    "description": "Atualizar dados de contacto associados ao perfil do cliente.",
+    "createdAt": "2026-06-22T14:10:00.000Z",
+    "updatedAt": "2026-06-24T10:05:00.000Z"
+  },
+  {
+    "id": "TCK-1003",
+    "title": "Página de relatório lenta",
+    "requester": "Ana Costa",
+    "team": "Desenvolvimento",
+    "status": "Pendente",
+    "priority": "Baixa",
+    "category": "Performance",
+    "dueDate": "2026-07-05",
+    "description": "A página de relatórios demora demasiado tempo a carregar quando há muitos registos.",
+    "createdAt": "2026-06-23T16:45:00.000Z",
+    "updatedAt": "2026-06-23T16:45:00.000Z"
+  }
+]
